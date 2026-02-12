@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Esther's Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-hearts"></div>
+    <div id="floating-container"></div>
+
+    <div id="loader">
+        <div class="spinner">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+        <p>Gathering Strength...</p>
+    </div>
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <h1>My Journey</h1>
+            <p>Enter the secret code:</p>
+            <input type="password" id="pass-input" placeholder="Password">
+            <button onclick="attemptLogin()">Unlock</button>
+            <p id="error-msg">Wrong password! Hint: Esther</p>
+        </div>
+    </div>
+
+    <button id="music-control" onclick="toggleMusic()">
+        <i class="fa-solid fa-music"></i>
+    </button>
+    <audio id="bg-music" loop>
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="book-container" class="hidden">
+        <div class="book-wrapper">
+            <div id="book" class="closed" onclick="goNext()">
+                
+                <div class="paper" id="p1">
+                    <div class="front front-cover">
+                        <div class="cover-content">
+                            <h2>My Big Journey<br>ESTHER</h2>
+                            <i class="fa-solid fa-mountain-sun"></i>
+                            <p>Tap to Open</p>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>To Myself,</h3>
+                            <p>This book is a reminder of my resilience. No matter how hard the wind blew, I did not break. I adjusted my sails and kept moving forward.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p2">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo1.jpg" alt="Memory 1" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+1'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Unshaken</h3>
+                            <p>Strength isn't about not falling; it's about getting back up every single time. In this moment, I found my footing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p3">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo2.jpg" alt="Memory 2" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+2'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Courage</h3>
+                            <p>Through the chaos and the noise, I remained calm. This picture proves that I can handle whatever life throws at me.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p4">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo3.jpg" alt="Memory 3" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+3'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Growth</h3>
+                            <p>I am proud of the person I am becoming. Bold, brave, and absolutely unbreakable.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p5">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo4.jpg" alt="Memory 4" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+4'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Resilience</h3>
+                            <p>Hardships often prepare ordinary people for an extraordinary destiny. I am ready for mine.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p6">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo5.jpg" alt="Memory 5" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+5'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Faith</h3>
+                            <p>Faith is seeing light with your heart when all your eyes see is darkness. I choose to see the light.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p7">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo6.jpg" alt="Memory 6" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+6'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Self Love</h3>
+                            <p>To love oneself is the beginning of a lifelong romance. I am worthy of all the good things coming my way.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p8">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo7.jpg" alt="Memory 7" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+7'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>My Future</h3>
+                            <p>The best way to predict the future is to create it. I am building my empire, one brick at a time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper" id="p9">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo8.jpg" alt="Memory 8" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+8'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter">
+                            <h3>Pure Joy</h3>
+                            <p>Choosing happiness in difficult times is the strongest act of rebellion. I choose joy.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="paper" id="p10">
+                    <div class="front">
+                        <div class="polaroid">
+                            <img src="assets/photo9.jpg" alt="Memory 9" onerror="this.src='https://placehold.co/400x500/e0e0e0/555?text=Photo+9'">
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="letter" style="justify-content: space-between;">
+                            <div style="margin-top: auto; margin-bottom: auto;">
+                                <h3>To my dear self<br>Esther Tumasi Ankra</h3>
+                                <br>
+                                <p>The storm will pass, but the strength I built will last forever.</p>
+                            </div>
+                            
+                            <div class="developer-credit">
+                                Developed by MARTIN
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

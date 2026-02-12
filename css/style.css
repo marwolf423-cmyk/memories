@@ -1,0 +1,223 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffe6ea;
+    font-family: 'Indie Flower', cursive;
+    overflow: hidden;
+}
+
+/* ========================
+   FLOATING BACKGROUND
+   ======================== */
+.background-effects i {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    color: rgba(255, 77, 109, 0.4);
+    animation: floatUp 15s linear infinite;
+    z-index: 0;
+}
+
+.background-effects i:nth-child(1) { left: 10%; animation-duration: 12s; }
+.background-effects i:nth-child(2) { left: 20%; animation-duration: 18s; font-size: 20px; color: rgba(76, 175, 80, 0.4); }
+.background-effects i:nth-child(3) { left: 35%; animation-duration: 15s; }
+.background-effects i:nth-child(4) { left: 50%; animation-duration: 20s; font-size: 22px; color: rgba(76, 175, 80, 0.4); }
+.background-effects i:nth-child(5) { left: 65%; animation-duration: 14s; }
+.background-effects i:nth-child(6) { left: 80%; animation-duration: 19s; font-size: 20px; color: rgba(76, 175, 80, 0.4); }
+.background-effects i:nth-child(7) { left: 90%; animation-duration: 16s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========================
+   LOADING SCREEN
+   ======================== */
+#loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff0f3;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.heartbeat {
+    font-size: 60px;
+    color: #ff4d6d;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ========================
+   LOGIN SCREEN
+   ======================== */
+#login-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: none; /* Shown via JS */
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+    text-align: center;
+    border: 2px solid #ffccd5;
+}
+
+.login-card h1 { color: #ff4d6d; font-family: 'Dancing Script', cursive; font-size: 32px; }
+input { padding: 10px; border: 2px solid #ffccd5; border-radius: 8px; margin: 15px 0; text-align: center; font-size: 16px; outline: none; }
+button { background: #ff4d6d; color: white; border: none; padding: 10px 25px; border-radius: 20px; cursor: pointer; transition: 0.3s; font-size: 16px; }
+button:hover { background: #c9184a; transform: scale(1.05); }
+#error-msg { color: red; display: none; margin-top: 10px; font-size: 14px; }
+
+/* ========================
+   BOOK STYLES
+   ======================== */
+.hidden { display: none !important; }
+
+#main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.book-wrapper {
+    position: relative;
+    width: 350px;
+    height: 500px;
+}
+
+#book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+}
+
+/* State: Book Closed */
+#book.closed {
+    cursor: pointer;
+}
+
+/* State: Book Open (Shifts to right to simulate open book) */
+#book.open {
+    transform: translateX(50%); 
+}
+
+/* COVERS & PAGES */
+.paper, .cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    transform-origin: left;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+}
+
+.front-cover {
+    background: #8e2b3e; /* Leather Red */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    border-radius: 5px 15px 15px 5px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+}
+
+.front-cover h2 { font-family: 'Dancing Script'; font-size: 40px; }
+.back-cover { background: #8e2b3e; z-index: 0; border-radius: 5px 15px 15px 5px; }
+
+/* PAGES CONTENT */
+.paper { z-index: 1; }
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    backface-visibility: hidden;
+    background-color: #fdfbf7; /* Paper Color */
+    border-radius: 5px 15px 15px 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.front { z-index: 2; display: flex; justify-content: center; align-items: center; }
+.back { 
+    z-index: 1; 
+    transform: rotateY(180deg); 
+    /* Notebook Lines */
+    background-image: repeating-linear-gradient(#fdfbf7 0px, #fdfbf7 24px, #a8d8ea 25px);
+    padding: 20px;
+}
+
+/* FLIP LOGIC */
+.flipped { transform: rotateY(-180deg); z-index: 1; }
+
+/* PHOTO STYLES */
+.photo-frame {
+    background: white;
+    padding: 10px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    transform: rotate(-3deg);
+    width: 85%;
+    height: 70%;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* LETTER STYLES */
+.letter-content { font-size: 18px; line-height: 25px; color: #444; margin-top: 10px; }
+.signature { font-family: 'Dancing Script'; font-size: 24px; color: #ff4d6d; margin-top: 20px; text-align: right; }
+
+/* CONTROLS */
+.controls {
+    position: absolute;
+    bottom: 20px;
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ff4d6d;
+    font-weight: bold;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #book.open { transform: translateX(0); } /* Don't shift on mobile */
+    .book-wrapper { width: 90vw; height: 60vh; max-width: 350px; }
+    .background-effects { display: none; } /* Better performance on mobile */
+}

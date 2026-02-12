@@ -1,0 +1,177 @@
+/* RESET & GLOBAL */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ede7f6; /* Light Purple/Blue */
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    /* Prevents pull-to-refresh on mobile which ruins the app feel */
+    overscroll-behavior: none;
+}
+
+/* BACKGROUND & LOADER */
+.bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+#loader {
+    position: fixed; inset: 0; background: #fff; z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 1s ease;
+}
+.spinner { font-size: 50px; color: #5e35b1; animation: beat 1s infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+/* LOGIN SCREEN - Responsive */
+#login-overlay {
+    position: fixed; inset: 0; background: rgba(255,255,255,0.95);
+    z-index: 1000; display: none; justify-content: center; align-items: center;
+}
+.login-card {
+    background: white; padding: 30px; border-radius: 20px;
+    text-align: center; border: 4px solid #5e35b1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 90%; max-width: 400px; /* Fits mobile screens */
+}
+.login-card h1 { font-family: 'Dancing Script'; font-weight: 700; color: #5e35b1; margin-bottom: 20px; font-size: 2.5rem;}
+input { 
+    display: block; width: 100%; padding: 12px; margin: 15px 0;
+    border: 2px solid #b39ddb; border-radius: 10px; text-align: center; font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif; font-weight: 600;
+}
+button {
+    background: #5e35b1; color: white; border: none; padding: 12px 35px;
+    border-radius: 50px; cursor: pointer; font-size: 1.1rem; transition: 0.3s;
+    font-weight: bold; font-family: 'Poppins', sans-serif;
+}
+#error-msg { color: red; margin-top: 10px; display: none; font-size: 0.9rem; }
+
+/* BOOK STRUCTURE */
+.hidden { display: none !important; }
+#book-container { 
+    z-index: 10; 
+    perspective: 1500px; 
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-wrapper { 
+    position: relative; 
+    width: 350px; 
+    height: 500px; 
+    transition: transform 0.5s;
+}
+
+#book {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d; transition: transform 1s;
+    cursor: pointer;
+    touch-action: manipulation; /* Improves touch response */
+}
+
+/* OPENING STATE - Desktop Default */
+#book.open { transform: translateX(50%); }
+
+/* PAPER & PAGES */
+.paper {
+    position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+    transform-origin: left; transition: transform 1s;
+    transform-style: preserve-3d;
+}
+
+.front, .back {
+    position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+    backface-visibility: hidden; 
+    border-radius: 5px 15px 15px 5px;
+    overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.front { z-index: 2; background: #fffdf7; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+.back { 
+    z-index: 1; transform: rotateY(180deg); 
+    background: #fffdf7; box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
+}
+
+/* COVER STYLING */
+.front-cover { background: #4527a0; color: white; border: 2px solid #d1c4e9; }
+.cover-content { text-align: center; border: 4px solid rgba(255,255,255,0.4); padding: 30px 20px; border-radius: 10px; width: 85%; }
+.cover-content h2 { font-family: 'Dancing Script'; font-weight: 700; font-size: 2.5rem; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); line-height: 1.2; margin-bottom: 10px; }
+.cover-content i { font-size: 3rem; margin: 15px 0; color: #ffeb3b; }
+.cover-content p { font-family: 'Poppins', sans-serif; font-weight: bold; letter-spacing: 1px; font-size: 1rem; }
+
+/* CONTENT STYLING */
+.polaroid {
+    background: white; padding: 15px 15px 50px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); transform: rotate(-2deg); width: 85%;
+}
+.polaroid img { width: 100%; height: auto; display: block; }
+
+/* LETTER STYLING */
+.letter {
+    width: 100%; height: 100%; padding: 30px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    background: #fff;
+    border: 10px solid #ede7f6; 
+}
+.letter h3 { 
+    font-family: 'Dancing Script'; font-weight: 700; 
+    font-size: 2rem; color: #5e35b1; margin-bottom: 15px; 
+}
+.letter p { 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 1rem; 
+    line-height: 1.5rem; 
+    color: #333; 
+    font-weight: 600; 
+}
+
+/* DEVELOPER CREDIT */
+.developer-credit {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem; color: #5e35b1; opacity: 0.7;
+    margin-top: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* FLOATING ELEMENTS */
+#floating-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.floater { position: absolute; bottom: -50px; opacity: 0.8; animation-name: floatUp; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(-120vh); opacity: 0; } }
+
+/* UTILS & MUSIC */
+.flipped { transform: rotateY(-180deg); z-index: 1; }
+#music-control { position: fixed; top: 20px; right: 20px; z-index: 2000; width: 45px; height: 45px; border-radius: 50%; display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* =========================================
+   IPHONE 14 FULL SCREEN FIX
+   ========================================= */
+@media (max-width: 600px) {
+    .book-wrapper {
+        /* Keep the book its original size so layout doesn't break */
+        width: 350px; 
+        height: 500px;
+        
+        /* ZOOM OUT: This is the magic fix. 
+           0.55 shrinks it just enough to fit the full open book on iPhone. */
+        transform: scale(0.55); 
+        
+        /* Center the zoomed-out book on the screen */
+        margin-left: -15px; 
+    }
+
+    /* Keep the spine centered so we see BOTH pages */
+    #book.open { 
+        transform: translateX(50%); 
+    }
+
+    /* Adjust the login card width */
+    .login-card { 
+        width: 90%; 
+        padding: 20px; 
+    }
+}
